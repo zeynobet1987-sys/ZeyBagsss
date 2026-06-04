@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeyBags — Çanta Koleksiyonu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --plum:    #3D1A5C;
+      --violet:  #6B35A8;
+      --lavender:#9B6DD1;
+      --lilac:   #C9A8E8;
+      --mist:    #EDE0FA;
+      --cream:   #FAF7FF;
+      --gold:    #EDE0FA;
+      --text:    #1C0A2E;
+      --muted:   #7A6690;
+      --white:   #FFFFFF;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--plum);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--white);
+      letter-spacing: 2px;
+    }
+
+    .logo span { color: var(--lilac); font-style: italic; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .icon-btn:hover { background: rgba(255,255,255,0.2); }
+
+    .icon-btn .count {
+      background: var(--gold);
+      color: var(--plum);
+      border-radius: 999px;
+      width: 20px;
+      height: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+.hero{
+  background:
+  linear-gradient(
+    rgba(0,0,0,0.4),
+    rgba(0,0,0,0.4)
+  ),
+  url("https://www.uruncekimi.com.tr/wp-content/uploads/2016/05/canta-fotograf-cekimi-1.jpg");
+
+  background-size: cover;
+  background-position: center;
+
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(201,168,232,0.12);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: var(--lilac);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 6vw, 56px);
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 em { color: var(--lilac); font-style: italic; }
+
+    .hero p {
+      color: rgba(255,255,255,0.7);
+      font-size: 15px;
+      max-width: 480px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: var(--white);
+      color: var(--plum);
+      padding: 13px 36px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+   
+    .filter-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--mist);
+      padding: 0.85rem 2rem;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-label { font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-right: 4px; }
+
+    .f-btn {
+      border: 1.5px solid var(--lilac);
+      border-radius: 999px;
+      padding: 5px 18px;
+      font-size: 13px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--violet);
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .f-btn:hover { background: var(--mist); }
+    .f-btn.active { background: var(--violet); color: var(--white); border-color: var(--violet); }
+
+  
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 0;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+  
+    .products-area { padding: 2rem; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--plum);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title span { font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--muted); font-weight: 400; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+  
+    .product-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--mist);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(61,26,92,0.12);
+    }
+
+    
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1.5px solid var(--lilac);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      z-index: 2;
+      transition: all 0.2s;
+    }
+
+    .fav-btn:hover { background: var(--mist); }
+    .fav-btn.active { background: #fce4ec; border-color: #e91e63; }
+
+   
+    .badge-discount {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--plum);
+      color: var(--lilac);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 999px;
+      z-index: 2;
+      letter-spacing: 0.5px;
+    }
+
+    
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--mist);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Görsel yoksa göster */
+    .product-img .no-img {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .product-img .no-img .bag-icon { font-size: 52px; opacity: 0.4; }
+    .product-img .no-img p { font-size: 11px; opacity: 0.6; }
+
+    .product-body { padding: 14px; }
+
+    .product-cat {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-bottom: 4px;
+    }
+
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: var(--plum);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+    .price-now { font-size: 17px; font-weight: 500; color: var(--violet); }
+    .price-old { font-size: 12px; color: #bbb; text-decoration: line-through; }
+
+    .add-btn {
+      width: 100%;
+      background: var(--plum);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .add-btn:hover { background: var(--violet); }
+
+    .add-btn.in-cart {
+      background: var(--mist);
+      color: var(--violet);
+      border: 1px solid var(--lilac);
+    }
+
+  
+    .side-panel {
+      border-left: 1px solid var(--mist);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      background: var(--white);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .panel-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      color: var(--plum);
+    }
+
+    .panel-badge {
+      background: var(--mist);
+      color: var(--violet);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 10px;
+    }
+
+    
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid var(--mist);
+      margin-bottom: 1.25rem;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 10px 0;
+      font-size: 14px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.2s;
+    }
+
+    .tab.active { color: var(--plum); border-bottom-color: var(--violet); font-weight: 500; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--mist);
+    }
+
+    .cart-item:last-of-type { border-bottom: none; }
+
+    .ci-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: var(--mist);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .ci-thumb img { width:100%; height:100%; object-fit:cover; border-radius:10px; }
+
+    .ci-info { flex: 1; }
+    .ci-name { font-size: 13px; font-weight: 500; color: var(--plum); margin-bottom: 3px; }
+    .ci-price { font-size: 13px; color: var(--lavender); }
+
+    .ci-qty {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px; height: 26px;
+      border-radius: 8px;
+      border: 1.5px solid var(--lilac);
+      background: transparent;
+      color: var(--violet);
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .qty-btn:hover { background: var(--mist); }
+    .qty-num { font-size: 14px; min-width: 20px; text-align: center; color: var(--plum); }
+
+    .ci-subtotal { font-size: 13px; font-weight: 500; color: var(--plum); min-width: 56px; text-align: right; }
+
+    /* Boş durum */
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+    }
+
+    .empty-state .empty-icon { font-size: 40px; margin-bottom: 10px; opacity: 0.4; }
+    .empty-state p { font-size: 13px; line-height: 1.6; }
+
+    /* Sepet özeti */
+    .cart-summary {
+      border-top: 1px solid var(--mist);
+      padding-top: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--plum);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--lilac);
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: var(--violet);
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      margin-top: 14px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .checkout-btn:hover { background: var(--plum); transform: translateY(-1px); }
+
+   
+    .fav-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--mist);
+    }
+
+    .fav-item:last-of-type { border-bottom: none; }
+
+    .fav-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--mist);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .fav-thumb img { width:100%; height:100%; object-fit:cover; border-radius:10px; }
+
+    .fav-info { flex: 1; }
+    .fav-name { font-size: 13px; font-weight: 500; color: var(--plum); margin-bottom: 2px; }
+    .fav-price { font-size: 12px; color: var(--lavender); }
+
+    .fav-add {
+      background: var(--mist);
+      border: 1px solid var(--lilac);
+      color: var(--violet);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .fav-add:hover { background: var(--violet); color: var(--white); }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--plum);
+      color: var(--lilac);
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--plum);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 1.5rem 2rem;
+      font-size: 13px;
+      margin-top: 3rem;
+    }
+
+    footer strong { color: var(--lilac); }
+
+    /* ── MOBİL ── */
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .side-panel { border-left: none; border-top: 1px solid var(--mist); }
+    }
+
+    @media (max-width: 480px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .products-area { padding: 1rem; }
+      header { padding: 0 1rem; }
+      .logo { font-size: 20px; }
+    }
+    #searchInput{
+  padding:10px;
+  border:1px solid #ccc;
+  border-radius:10px;
+  outline:none;
+  font-size:14px;
+}
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Zey<span>Bags</span></div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="switchTab('favs')">
+      ♡ Favoriler <span class="count" id="favCount">0</span>
+    </button>
+    <button class="icon-btn" onclick="switchTab('cart')">
+      🛍 Sepet <span class="count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Yeni Sezon Koleksiyonu</p>
+  <h1>Her Tarza<br><em>Mükemmel</em> Çanta</h1>
+    </p>ZeyBags ile tarzını tamamla</p>
+  <button class="hero-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+    Koleksiyonu Keşfet ↓
+  </button>
+  
+</div>
+<div class="filter-bar">
+
+  <input 
+    type="text"
+    id="searchInput"
+    placeholder="Çanta ara..."
+    onkeyup="searchProducts()"
+  >
+
+  <button class="f-btn active">Ara</button>
+
+</div>
+<!-- FİLTRE -->
+<div class="filter-bar">
+  <span class="filter-label">Filtre:</span>
+  <button class="f-btn active" onclick="doFilter(this,'tümü')">Tümü</button>
+  <button class="f-btn" onclick="doFilter(this,'omuz')">Omuz Çantası</button>
+  <button class="f-btn" onclick="doFilter(this,'sırt')">Sırt Çantası</button>
+  <button class="f-btn" onclick="doFilter(this,'el')">El Çantası</button>
+  <button class="f-btn" onclick="doFilter(this,'clutch')">Clutch</button>
+  <button class="f-btn" onclick="doFilter(this,'tote')">Tote Bag</button>
+  <button class="f-btn" onclick="doFilter(this,'valiz')">Valiz</button>
+  <button class="f-btn" onclick="doFilter(this,'baget')">Baget Çanta</button>
+  <button class="f-btn" onclick="doFilter(this,'bel')">Bel Çantası</button>
+  <button class="f-btn" onclick="doFilter(this,'cüzdan')">Cüzdan</button>
+  
+
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- ÜRÜNLER -->
+  <div class="products-area" id="products">
+    <div class="section-title">
+      Koleksiyon
+      <span id="productCount"></span>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+
+  <!-- YAN PANEL -->
+  <div class="side-panel">
+    <div>
+      <div class="tabs">
+        <button class="tab active" id="tab-cart" onclick="switchTab('cart')">🛍 Sepetim</button>
+        <button class="tab" id="tab-favs" onclick="switchTab('favs')">♡ Favorilerim</button>
+      </div>
+
+      <!-- SEPET PANELİ -->
+      <div class="tab-panel active" id="panel-cart">
+        <div id="cartItems">
+          <div class="empty-state">
+            <div class="empty-icon">🛍</div>
+            <p>Sepetiniz boş.<br>Beğendiğiniz çantayı ekleyin!</p>
+          </div>
+        </div>
+        <div id="cartSummary" style="display:none" class="cart-summary">
+          <div class="summary-row"><span>Ara toplam</span><span id="subtotalVal">₺0</span></div>
+          <div class="summary-row"><span>Kargo</span><span id="cargoVal">₺0</span></div>
+          <div class="summary-total"><span>Toplam</span><span id="totalVal">₺0</span></div>
+          <button class="checkout-btn" onclick="checkout()">Satın Al →</button>
+        </div>
+      </div>
+
+      <!-- FAVORİLER PANELİ -->
+      <div class="tab-panel" id="panel-favs">
+        <div id="favItems">
+          <div class="empty-state">
+            <div class="empty-icon">♡</div>
+            <p>Henüz favori eklemediniz.<br>Kalp ikonuna tıklayın!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+
+<script>
+  var products = [
+    { id:1,  name:' Deri Omuz Çantası',     cat:'omuz',  price:1290, old:1590, img:'Gemini_Generated_Image_eexypeexypeexype.png', color:'Siyah' },
+    { id:2,  name:'Bej Omuz Çantası',             cat:'omuz',  price:890,  old:null, img:'Gemini_Generated_Image_nmzlq6nmzlq6nmzl.png', color:'Bej' },
+    { id:3,  name:'Zincir Askılı Omuz Çantası',   cat:'omuz',  price:1150, old:1400, img:'Gemini_Generated_Image_bvahmlbvahmlbvah.png', color:'Mor' },
+    { id:4,  name:' Sırt Çantası',            cat:'sırt',  price:1450, old:null, img:'Gemini_Generated_Image_o0x6heo0x6heo0x6 (1).png', color:'Lacivert' },
+    { id:5,  name:'Mini Amblemli Sırt Çantası',             cat:'sırt',  price:990,  old:1200, img:'Gemini_Generated_Image_382uwf382uwf382u.png', color:'Vizon' },
+    { id:6,  name:'Deri Sırt Çantası',             cat:'sırt',  price:1750, old:null, img:'Gemini_Generated_Image_pghdftpghdftpghd.png', color:'Kahve' },
+    { id:7,  name:'Kare El Çantası',               cat:'el',    price:780,  old:950,  img:'Gemini_Generated_Image_8r3psu8r3psu8r3p.png', color:'Krem' },
+    { id:8,  name:'Rugan El Çantası',              cat:'el',    price:1050, old:null, img:'Gemini_Generated_Image_7j9lpu7j9lpu7j9l.png', color:'Bordo' },
+    { id:9,  name:'Altın Tokalı El Çantası',       cat:'el',    price:1380, old:1600, img:'Gemini_Generated_Image_ixp7ebixp7ebixp7.png', color:'Siyah' },
+    { id:10, name:'Saten Clutch',                  cat:'clutch',price:650,  old:null, img:'Gemini_Generated_Image_i4sz9oi4sz9oi4sz.png', color:'Gold' },
+    { id:11, name:'Taşlı Gece Clutch',             cat:'clutch',price:850,  old:980,  img:'Gemini_Generated_Image_mhpdcvmhpdcvmhpd.png', color:'Gümüş' },
+    { id:12, name:'Mini Deri Clutch',              cat:'clutch',price:720,  old:null, img:'Gemini_Generated_Image_hj5bp6hj5bp6hj5b.png', color:'Nude' },
+    { id:13, name:'Canvas Tote Bag',               cat:'tote',  price:490,  old:null, img:'Gemini_Generated_Image_7wxigx7wxigx7wxi.png', color:'Ekru' },
+    { id:14, name:'Büyük Deri Tote',               cat:'tote',  price:1190, old:1450, img:'Gemini_Generated_Image_nnbavlnnbavlnnba.png', color:'Siyah' },
+    { id:15, name:'Hasır Tote Bag',                cat:'tote',  price:580,  old:null, img:'Gemini_Generated_Image_cjwiizcjwiizcjwi.png', color:'Doğal' },
+    { id:16,  name:'Orta Boy Valiz',                cat:'valiz',  price:1400, old:1690, img:'Gemini_Generated_Image_8b4z0h8b4z0h8b4z.png', color:'Lacivert' },
+    { id:17,  name:'Büyük Boy Desenli Valiz',             cat:'valiz',  price:2890,  old:null, img:'Gemini_Generated_Image_x8cq7cx8cq7cx8cq.png', color:'Siyah' },
+    { id:18,  name:'Büyük/Orta/Küçük Boy Valiz Takımı',   cat:'valiz',  price:5150, old:6400, img:'Gemini_Generated_Image_qltcq5qltcq5qltc.png', color:'Mor' },
+    { id:19,  name:'Simli Baget Çanta',                   cat:'baget',  price:650, old:null, img:'Gemini_Generated_Image_nrbt8tnrbt8tnrbt.png', color:'Kahverengi' },
+    { id:20,  name:'Fermuar Detaylı Baget Çanta',         cat:'baget',  price:990,  old:null, img:'Gemini_Generated_Image_lvc2aslvc2aslvc2.png', color:'Siyah' },
+    { id:21,  name:'Mini Baget Çanta',             cat:'baget',  price:750, old:1200, img:'Gemini_Generated_Image_5x433h5x433h5x43.png', color:'Bordo' },
+    { id:22,  name:'Bel Çantası',                   cat:'bel',  price:450, old:null, img:'Gemini_Generated_Image_4zf6rm4zf6rm4zf6.png', color:'Siyah' },
+    { id:23,  name:'Spor Bel Çantası',         cat:'bel',  price:900,  old:null, img:'Gemini_Generated_Image_7am3jq7am3jq7am3.png', color:'Desenli' },
+    { id:24,  name:'Taşlı Bel Çantası',             cat:'bel',  price:1750, old:2000, img:'Gemini_Generated_Image_eewb91eewb91eewb.png', color:'Bej' },
+    { id:25,  name:'Deri Fermuarlı Cüzdan',                   cat:'cüzdan',  price:1450, old:1900, img:'Gemini_Generated_Image_olyeosolyeosolye.png', color:'Siyah' },
+    { id:26,  name:'Küçük Cüzdan',         cat:'cüzdan',  price:1900,  old:null, img:'Gemini_Generated_Image_xsr4smxsr4smxsr4.png', color:'Bej' },
+    { id:27,  name:'Bordo Cüzdan',             cat:'cüzdan',  price:1850, old:2000, img:'Gemini_Generated_Image_v98bn2v98bn2v98b.png', color:'Bordo' },
+
+    
+
+  ];
+
+  var cart = {};
+  var favs = {};
+  var currentFilter = 'tümü';
+  var CARGO_THRESHOLD = 1500;
+
+  function renderProducts() {
+var searchText = document
+  .getElementById("searchInput")
+  .value
+  .toLowerCase();
+
+var list = products.filter(function(p){
+
+  var categoryMatch =
+    currentFilter === 'tümü' ||
+    p.cat === currentFilter;
+
+  var searchMatch =
+    p.name.toLowerCase().includes(searchText);
+
+  return categoryMatch && searchMatch;
+});
+    document.getElementById('productCount').textContent = list.length + ' ürün';
+
+    document.getElementById('productGrid').innerHTML = list.map(function(p) {
+      var disc = p.old ? Math.round((1 - p.price/p.old)*100) : 0;
+      var inC = !!cart[p.id];
+      var inF = !!favs[p.id];
+
+      var imgHtml = p.img
+        ? '<img src="' + p.img + '" alt="' + p.name + '" />'
+        : '<div class="no-img"><div class="bag-icon">👜</div><p>Görsel ekleyin</p></div>';
+
+      return '<div class="product-card" id="card' + p.id + '">'
+        + (disc ? '<span class="badge-discount">-%' + disc + '</span>' : '')
+        + '<button class="fav-btn ' + (inF ? 'active' : '') + '" onclick="toggleFav(' + p.id + ')" title="Favorilere ekle">'
+        + (inF ? '♥' : '♡') + '</button>'
+        + '<div class="product-img">' + imgHtml + '</div>'
+        + '<div class="product-body">'
+        + '<div class="product-cat">' + catLabel(p.cat) + ' · ' + p.color + '</div>'
+        + '<div class="product-name">' + p.name + '</div>'
+        + '<div class="price-row">'
+        + '<span class="price-now">₺' + p.price.toLocaleString('tr-TR') + '</span>'
+        + (p.old ? '<span class="price-old">₺' + p.old.toLocaleString('tr-TR') + '</span>' : '')
+        + '</div>'
+        + '<button class="add-btn ' + (inC ? 'in-cart' : '') + '" onclick="addToCart(' + p.id + ')">'
+        + (inC ? '✓ Sepette' : '+ Sepete Ekle') + '</button>'
+        + '</div></div>';
+    }).join('');
+  }
+
+  function catLabel(c) {
+    var m = { omuz:'Omuz Çantası', sırt:'Sırt Çantası', el:'El Çantası', clutch:'Clutch', tote:'Tote Bag' };
+    return m[c] || c;
+  }
+
+  /* ── FİLTRE ── */
+  function doFilter(el, cat) {
+    currentFilter = cat;
+    document.querySelectorAll('.f-btn').forEach(function(b){ b.classList.remove('active'); });
+    el.classList.add('active');
+    renderProducts();
+  }
+
+  /* ── SEPET ── */
+  function addToCart(id) {
+    var p = products.find(function(x){ return x.id === id; });
+    if (cart[id]) { cart[id].qty++; }
+    else { cart[id] = { name:p.name, price:p.price, qty:1, img:p.img }; }
+    renderProducts();
+    renderCart();
+    toast(p.name + ' sepete eklendi 🛍');
+  }
+
+  function changeQty(id, d) {
+    if (!cart[id]) return;
+    cart[id].qty += d;
+    if (cart[id].qty <= 0) delete cart[id];
+    renderProducts();
+    renderCart();
+  }
+
+  function renderCart() {
+    var keys = Object.keys(cart);
+    var total = keys.reduce(function(s,k){ return s + cart[k].price * cart[k].qty; }, 0);
+    var count = keys.reduce(function(s,k){ return s + cart[k].qty; }, 0);
+    document.getElementById('cartCount').textContent = count;
+
+    var el = document.getElementById('cartItems');
+    var sumEl = document.getElementById('cartSummary');
+
+    if (!keys.length) {
+      el.innerHTML = '<div class="empty-state"><div class="empty-icon">🛍</div><p>Sepetiniz boş.<br>Beğendiğiniz çantayı ekleyin!</p></div>';
+      sumEl.style.display = 'none';
+      return;
+    }
+
+    el.innerHTML = keys.map(function(k) {
+      var it = cart[k];
+      var th = it.img ? '<img src="' + it.img + '" alt="' + it.name + '" />' : '👜';
+      return '<div class="cart-item">'
+        + '<div class="ci-thumb">' + th + '</div>'
+        + '<div class="ci-info"><div class="ci-name">' + it.name + '</div><div class="ci-price">₺' + it.price.toLocaleString('tr-TR') + '</div></div>'
+        + '<div class="ci-qty">'
+        + '<button class="qty-btn" onclick="changeQty(' + k + ',-1)">−</button>'
+        + '<span class="qty-num">' + it.qty + '</span>'
+        + '<button class="qty-btn" onclick="changeQty(' + k + ',1)">+</button>'
+        + '</div>'
+        + '<div class="ci-subtotal">₺' + (it.price * it.qty).toLocaleString('tr-TR') + '</div>'
+        + '</div>';
+    }).join('');
+
+    var cargo = total >= CARGO_THRESHOLD ? 0 : 99;
+    document.getElementById('subtotalVal').textContent = '₺' + total.toLocaleString('tr-TR');
+    document.getElementById('cargoVal').textContent = cargo === 0 ? 'Ücretsiz 🎉' : '₺99';
+    document.getElementById('totalVal').textContent = '₺' + (total + cargo).toLocaleString('tr-TR');
+    sumEl.style.display = 'block';
+  }
+
+  /* ── FAVORİLER ── */
+  function toggleFav(id) {
+    var p = products.find(function(x){ return x.id === id; });
+    if (favs[id]) {
+      delete favs[id];
+      toast(p.name + ' favorilerden çıkarıldı');
+    } else {
+      favs[id] = { name:p.name, price:p.price, img:p.img };
+      toast(p.name + ' favorilere eklendi ♥');
+    }
+    renderProducts();
+    renderFavs();
+  }
+
+  function renderFavs() {
+    var keys = Object.keys(favs);
+    document.getElementById('favCount').textContent = keys.length;
+
+    var el = document.getElementById('favItems');
+    if (!keys.length) {
+      el.innerHTML = '<div class="empty-state"><div class="empty-icon">♡</div><p>Henüz favori eklemediniz.<br>Kalp ikonuna tıklayın!</p></div>';
+      return;
+    }
+
+    el.innerHTML = keys.map(function(k) {
+      var it = favs[k];
+      var th = it.img ? '<img src="' + it.img + '" alt="' + it.name + '" />' : '👜';
+      return '<div class="fav-item">'
+        + '<div class="fav-thumb">' + th + '</div>'
+        + '<div class="fav-info"><div class="fav-name">' + it.name + '</div><div class="fav-price">₺' + it.price.toLocaleString('tr-TR') + '</div></div>'
+        + '<button class="fav-add" onclick="addToCart(' + k + ')">+ Sepet</button>'
+        + '</div>';
+    }).join('');
+  }
+
+  /* ── SEKME ── */
+  function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+    document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+    document.getElementById('tab-' + tab).classList.add('active');
+    document.getElementById('panel-' + tab).classList.add('active');
+    document.querySelector('.side-panel').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  /* ── ÖDEME ── */
+  function checkout() {
+    if (!Object.keys(cart).length) return;
+    toast('Siparişiniz alındı! Teşekkürler 💜');
+    cart = {};
+    renderProducts();
+    renderCart();
+  }
+
+  /* ── TOAST ── */
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+  }
+
+  /* ── BAŞLAT ── */
+  renderProducts();
+  renderCart();
+  renderFavs();
+  function searchProducts(){
+    renderProducts();
+}
+</script>
+</body>
+</html>
